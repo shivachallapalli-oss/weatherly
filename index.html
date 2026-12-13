@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse AI | 7-Day to 30-Day Weather Prediction Bot</title>
+  <meta name="description" content="Interactive Weather Bot predicting 7-day, 14-day, and 30-day (1-month) weather forecasts for any city worldwide using free Open-Meteo atmospheric and climate models." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="bot-avatar" aria-hidden="true">🤖</div>
+        <div>
+          <h1>SkyPulse Weather Bot</h1>
+          <p class="tagline">1-Week to 1-Month City Weather Predictor &bull; Powered by Free Open-Meteo APIs</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="unit-toggle" role="group" aria-label="Temperature Unit">
+          <button type="button" id="unitC" class="unit-btn active">&deg;C</button>
+          <button type="button" id="unitF" class="unit-btn">&deg;F</button>
+        </div>
+        <button type="button" id="clearChatBtn" class="ghost-btn" title="Reset Conversation">🧹 Clear</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace: Conversational Bot + Live Forecast Visualizer -->
+    <main class="workspace">
+      <!-- Left: Conversational Weather Bot -->
+      <section class="chat-panel" aria-label="Weather Bot Chat">
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <!-- Quick Suggestion Chips -->
+        <div class="quick-prompts" id="quickPrompts">
+          <button type="button" class="chip" data-query="Hyderabad for 7 days">🌤️ Hyderabad (1 Week)</button>
+          <button type="button" class="chip" data-query="London for 14 days">🌧️ London (2 Weeks)</button>
+          <button type="button" class="chip" data-query="Tokyo for 30 days">📅 Tokyo (1 Month)</button>
+          <button type="button" class="chip" data-query="New York for 1 month">🗽 New York (30 Days)</button>
+        </div>
+
+        <!-- Chat Input Form -->
+        <form class="chat-input-bar" id="chatForm">
+          <input
+            type="text"
+            id="userQuery"
+            placeholder="Ask e.g. 'Predict weather in Hyderabad for next 1 month' or 'Mumbai 7 days'..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="send-btn" id="sendBtn">Ask Bot ➤</button>
+        </form>
+      </section>
+
+      <!-- Right: Visual Forecast Dashboard -->
+      <section class="dashboard-panel" aria-label="Forecast Dashboard">
+        <div class="dash-controls">
+          <div class="city-badge" id="activeCityBadge">
+            <span class="pin">📍</span>
+            <span id="activeCityName">Select a city via chat or quick bar</span>
+          </div>
+
+          <div class="horizon-tabs" role="tablist" aria-label="Prediction Horizon">
+            <button type="button" class="horizon-btn active" data-days="7">7 Days (1 Wk)</button>
+            <button type="button" class="horizon-btn" data-days="14">14 Days (2 Wks)</button>
+            <button type="button" class="horizon-btn" data-days="30">30 Days (1 Mo)</button>
+          </div>
+        </div>
+
+        <!-- Summary Metrics Row -->
+        <div class="summary-strip" id="summaryStrip">
+          <div class="sum-card">
+            <span class="sum-label">AVG HIGH / LOW</span>
+            <strong class="sum-val" id="sumTemp">-- / --</strong>
+          </div>
+          <div class="sum-card">
+            <span class="sum-label">RAINY DAYS</span>
+            <strong class="sum-val" id="sumRainDays">--</strong>
+          </div>
+          <div class="sum-card">
+            <span class="sum-label">MAX WIND</span>
+            <strong class="sum-val" id="sumWind">--</strong>
+          </div>
+          <div class="sum-card">
+            <span class="sum-label">MODEL SOURCE</span>
+            <strong class="sum-val model-tag" id="sumModel">Open-Meteo</strong>
+          </div>
+        </div>
+
+        <!-- Temperature Trend Bar Chart -->
+        <div class="chart-box">
+          <div class="chart-header">
+            <h2 id="chartTitle">Temperature &amp; Precipitation Outlook</h2>
+            <span class="chart-note" id="chartNote">1–16d: Numerical Weather Model &bull; 17–30d: Seasonal Ensemble Trend</span>
+          </div>
+          <div class="trend-bars" id="trendBars">
+            <div class="empty-state">
+              <p>👋 Type any city name in the bot chat (like <strong>Hyderabad</strong>, <strong>Bengaluru</strong>, <strong>Chennai</strong>, or <strong>Tokyo</strong>) to generate a 7-day to 30-day forecast!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Forecast Cards Grid -->
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
